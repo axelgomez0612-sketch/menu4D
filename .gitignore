@@ -1,0 +1,21 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# Variables de entorno (nunca al repositorio)
+.env
+.env.local
+.env.*.local
+
+# Netlify / Supabase CLI
+.netlify/
+supabase/.temp/
+supabase/.branches/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,27 @@
+{
+  "name": "menu3d-webar-saas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma SaaS Multi-tenant de Menús Digitales Interactivos en 3D y Realidad Aumentada (WebAR) para alta gastronomía",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.1.0",
+    "@fontsource-variable/manrope": "^5.1.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@google/model-viewer": "^4.0.0",
+    "@supabase/supabase-js": "^2.47.10",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

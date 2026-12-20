@@ -1,0 +1,855 @@
+/* =============================================================================
+   operations.css — Panel 2 (Salón), Panel 3 (Pedidos Casa) y Panel 4 (Cocina KDS)
+   Usa exclusivamente variables de tokens.css (cero colores hex sueltos).
+   ============================================================================= */
+
+@layer views {
+  /* ===========================================================================
+     CONTENEDOR OPERATIVO COMPARTIDO (SALÓN + PEDIDOS CASA)
+     ========================================================================= */
+  .op-page {
+    min-height: calc(100dvh - var(--topbar-h));
+    background: var(--bg);
+    padding: var(--space-6) var(--gutter) var(--space-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 1440px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .op-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .op-head__title {
+    font-family: var(--font-ui);
+    font-size: var(--fs-24);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    line-height: 1.15;
+  }
+
+  .op-head__sub {
+    font-size: var(--fs-13);
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .op-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    color: var(--ok);
+  }
+
+  .op-live-status--fallback {
+    color: var(--warn);
+  }
+
+  .op-live-status__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: live-pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* ===========================================================================
+     PANEL 2 — SALÓN (Grid 3 columnas: 1fr 1.25fr 1fr)
+     ========================================================================= */
+  .salon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .salon-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .salon-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .salon-col__body {
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .salon-empty {
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+    font-size: var(--fs-13);
+    color: var(--muted);
+  }
+
+  /* Cuentas abiertas y cobro por mesa en /salon */
+  .salon-billing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .salon-billing-grid {
+    padding: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .bill-table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .bill-table-card--requested {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .bill-table-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .bill-table-card__total {
+    font-size: var(--fs-20);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bill-table-card__methods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .bill-method-chip {
+    height: 34px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .bill-method-chip.is-active {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .paid-recent-strip {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  /* Columna 1: Alertas de mesa */
+  .alert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition: opacity var(--dur) var(--ease), background-color var(--dur-slow) var(--ease);
+  }
+
+  .alert-card--fresh {
+    background: var(--brand-soft);
+  }
+
+  .alert-card__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .alert-card__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-semibold);
+    color: var(--fg);
+  }
+
+  .alert-card__title .ic {
+    color: var(--brand);
+  }
+
+  .alert-card__time {
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    color: var(--brand);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .alert-card__detail {
+    font-size: var(--fs-13);
+    color: var(--muted);
+    padding-left: 24px;
+    margin-top: -6px;
+  }
+
+  /* Columna 2: Comandas por aceptar */
+  .ticket-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .ticket-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .ticket-card__title-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .ticket-card__table {
+    font-size: var(--fs-16);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+  }
+
+  .ticket-card__code {
+    font-size: var(--fs-12);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ticket-card__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .ticket-card__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--fs-14);
+    color: var(--fg);
+  }
+
+  .ticket-card__qty {
+    width: 24px;
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .ticket-card__item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ticket-card__note {
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    color: var(--warn);
+  }
+
+  .ticket-card__foot {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .ticket-card__total {
+    font-size: var(--fs-16);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ticket-card__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  /* Columna 3: Listos para servir */
+  .ready-row {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .ready-row__left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    flex: 1;
+  }
+
+  .ready-row__info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ready-row__items {
+    font-size: var(--fs-13);
+    font-weight: var(--fw-medium);
+    color: var(--fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ready-row__meta {
+    font-size: var(--fs-12);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===========================================================================
+     PANEL 3 — PEDIDOS CASA (Filtros segmentados + Tabla limpia responsiva)
+     ========================================================================= */
+  .home-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .home-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 var(--space-3);
+    border-radius: calc(var(--radius-sm) - 2px);
+    font-size: var(--fs-13);
+    font-weight: var(--fw-medium);
+    color: var(--muted);
+    border: 1px solid transparent;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+
+  .home-filter-btn.is-active {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--fg);
+    font-weight: var(--fw-semibold);
+  }
+
+  .home-filter-btn__count {
+    font-size: var(--fs-12);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .home-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .home-table th {
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .home-table td {
+    padding: var(--space-4);
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+    font-size: var(--fs-14);
+    color: var(--fg);
+  }
+
+  .home-table tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  .home-table tbody tr:hover {
+    background: var(--surface-2);
+  }
+
+  .home-table__num {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-table__action {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .home-cell-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .home-phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--fs-12);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-phone-link:hover {
+    color: var(--brand);
+  }
+
+  .home-channel-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-13);
+    font-weight: var(--fw-semibold);
+    color: var(--fg);
+  }
+
+  .home-channel-line__sub {
+    font-weight: var(--fw-regular);
+    color: var(--muted);
+  }
+
+  .home-items-summary {
+    font-size: var(--fs-13);
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 860px) {
+    .home-table thead {
+      display: none;
+    }
+    .home-table,
+    .home-table tbody,
+    .home-table tr,
+    .home-table td {
+      display: block;
+      width: 100%;
+    }
+    .home-table tr {
+      padding: var(--space-4);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .home-table tr:first-child {
+      border-top: 0;
+    }
+    .home-table td {
+      padding: 0;
+      border-top: 0;
+    }
+    .home-table__num,
+    .home-table__action {
+      text-align: left;
+    }
+  }
+
+  /* ===========================================================================
+     PANEL 4 — COCINA KDS (Oscuro mate de alto contraste siempre)
+     ========================================================================= */
+  .kds {
+    min-height: calc(100dvh - var(--topbar-h));
+    background: var(--bg);
+    color: var(--fg);
+    padding: var(--space-6) var(--space-7) var(--space-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .kds-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kds-head__left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .kds-head__title {
+    font-family: var(--font-ui);
+    font-size: var(--fs-28);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+
+  .kds-head__stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-7);
+    flex-wrap: wrap;
+  }
+
+  .kds-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .kds-stat__val {
+    font-size: var(--fs-28);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kds-stat__label {
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .kds-head__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .kds-sync-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    color: var(--k-green);
+  }
+
+  .kds-sync-tag--fallback {
+    color: var(--k-amber);
+  }
+
+  .kds-sync-tag__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .kds-clock {
+    font-size: 2.125rem;
+    font-weight: var(--fw-semibold);
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .kds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+
+  .kt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .kt.late {
+    border-color: var(--k-amber);
+  }
+
+  .kt.critical {
+    border-color: var(--k-red);
+  }
+
+  .kt__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .kt__origin-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .kt-origin {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: var(--radius-xs);
+    font-size: var(--fs-18);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.02em;
+    align-self: flex-start;
+  }
+
+  .kt-origin--table {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+
+  .kt-origin--home {
+    background: var(--k-orange);
+    color: var(--k-ink);
+  }
+
+  .kt__meta {
+    font-size: var(--fs-12);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kt__timer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .kt-timer {
+    font-size: var(--fs-32);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kt.late .kt-timer {
+    color: var(--k-amber);
+  }
+
+  .kt.critical .kt-timer {
+    color: var(--k-red);
+  }
+
+  .kt__state {
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .kt__state--preparing {
+    color: var(--k-amber);
+  }
+
+  .kt__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .kt__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .kt__qty {
+    width: 32px;
+    font-size: var(--fs-20);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .kt__item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .kt__name {
+    font-size: var(--fs-20);
+    font-weight: var(--fw-semibold);
+    line-height: 1.25;
+    color: var(--fg);
+  }
+
+  .kt__note {
+    font-size: var(--fs-14);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+  }
+
+  .kt__general-note {
+    padding: var(--space-3);
+    border-radius: var(--radius-xs);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-semibold);
+    color: var(--k-amber);
+  }
+
+  .kt-btn {
+    width: 100%;
+    min-height: var(--kds-tap-min);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: var(--fs-20);
+    font-weight: var(--fw-semibold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    transition: filter var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+  }
+
+  .kt-btn:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+
+  .kt-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .kt-btn--start {
+    background: var(--k-orange);
+    color: var(--k-ink);
+  }
+
+  .kt-btn--ready {
+    background: var(--k-green);
+    color: var(--k-ink);
+  }
+
+  .kds-empty {
+    grid-column: 1 / -1;
+    min-height: 52dvh;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    text-align: center;
+    padding: var(--space-8);
+  }
+
+  .kds-empty .ic {
+    color: var(--muted);
+  }
+
+  .kds-empty__title {
+    font-size: var(--fs-24);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+  }
+
+  .kds-empty__sub {
+    font-size: var(--fs-14);
+    color: var(--muted);
+    max-width: 44ch;
+  }
+}

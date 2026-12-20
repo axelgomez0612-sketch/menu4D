@@ -1,0 +1,244 @@
+/* =============================================================================
+   tokens.css — Design System Atrio / Alta Gastronomía (Única fuente de colores)
+   ============================================================================= */
+
+:root {
+  /* ---------- Tipografía ---------- */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-ui);
+  --display-ls: -0.02em;
+
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-21: 1.3125rem;
+  --fs-22: 1.375rem;
+  --fs-24: 1.5rem;
+  --fs-28: 1.75rem;
+  --fs-32: 2rem;
+  --fs-36: 2.25rem;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-body: 1.5;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Espaciado (escala 4px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --gutter: clamp(16px, 2vw, 28px);
+
+  /* ---------- Bordes ---------- */
+  --border-w: 1px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-md: var(--radius);
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --radius-sheet: 16px 16px 0 0;
+
+  /* ---------- Elevación (solo flotantes) ---------- */
+  --shadow-float: 0 6px 20px rgb(31 26 22 / 0.10);
+  --shadow-toast: 0 4px 14px rgb(31 26 22 / 0.12);
+
+  /* ---------- Layout ---------- */
+  --topbar-h: 57px;
+  --phone-w: 390px;
+  --admin-sidebar-w: 232px;
+  --content-max: 1240px;
+  --tap-min: 44px;
+  --kds-tap-min: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* ---------- Movimiento ---------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+
+  /* ---------- Etiquetas ---------- */
+  --label-tt: none;
+  --label-ls: 0;
+
+  /* ---------- Capas (z-index) ---------- */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-topbar: 50;
+  --z-overlay: 60;
+  --z-sheet: 70;
+  --z-modal: 80;
+  --z-toast: 90;
+}
+
+/* ===== Tema 1: Claro Editorial (por defecto) ===== */
+:root,
+[data-theme="editorial"] {
+  color-scheme: light;
+  --bg:          #F8F5F0;
+  --surface:     #FFFFFF;
+  --surface-2:   #F3EDE4;
+  --fg:          #1F1A16;
+  --muted:       #6E655D;
+  --border:      #E9E2D8;
+
+  --brand:       #8A3A13;
+  --brand-fg:    #FFFFFF;
+  --brand-soft:  color-mix(in srgb, var(--brand) 10%, var(--surface));
+  --brand-line:  color-mix(in srgb, var(--brand) 35%, var(--border));
+
+  --ok:          #2F6B4F;
+  --ok-soft:     color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --warn:        #94570F;
+  --warn-soft:   color-mix(in srgb, var(--warn) 14%, var(--surface));
+  --danger:      #B03A30;
+  --danger-soft: color-mix(in srgb, var(--danger) 10%, var(--surface));
+
+  --cart-bg:     #1F1A16;
+  --cart-fg:     #FFFFFF;
+  --backdrop:    rgb(31 26 22 / 0.45);
+  --camera-bg:   #141210;
+  --camera-ring: rgb(255 255 255 / 0.72);
+  --camera-mask: rgb(0 0 0 / 0.42);
+  --camera-scan: #6CC291;
+  --print-fg:    #000000;
+  --print-bg:    #FFFFFF;
+
+  --phone-radius: 18px;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --label-tt: none;
+  --label-ls: 0;
+}
+
+/* ===== Tema 2: Bistró Estructurado ===== */
+[data-theme="bistro"] {
+  color-scheme: light;
+  --bg:          #FFFFFF;
+  --surface:     #FFFFFF;
+  --surface-2:   #F4F2EE;
+  --fg:          #161616;
+  --muted:       #5E5E5E;
+  --border:      #DEDAD3;
+
+  --brand:       #1F4A3A;
+  --brand-fg:    #FFFFFF;
+  --brand-soft:  color-mix(in srgb, var(--brand) 10%, var(--surface));
+  --brand-line:  color-mix(in srgb, var(--brand) 35%, var(--border));
+
+  --ok:          #256845;
+  --ok-soft:     color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --warn:        #8A5D0B;
+  --warn-soft:   color-mix(in srgb, var(--warn) 14%, var(--surface));
+  --danger:      #9E2B22;
+  --danger-soft: color-mix(in srgb, var(--danger) 10%, var(--surface));
+
+  --cart-bg:     #161616;
+  --cart-fg:     #FFFFFF;
+  --backdrop:    rgb(22 22 22 / 0.45);
+
+  --phone-radius: 6px;
+  --radius: 4px;
+  --radius-sm: 3px;
+  --label-tt: uppercase;
+  --label-ls: 0.08em;
+}
+
+/* ===== Tema 3: Oscuro Mate ===== */
+[data-theme="mate"] {
+  color-scheme: dark;
+  --bg:          #121110;
+  --surface:     #1A1918;
+  --surface-2:   #242220;
+  --fg:          #EEE9E2;
+  --muted:       #A39B92;
+  --border:      #2E2B28;
+
+  --brand:       #E0A26C;
+  --brand-fg:    #1A1310;
+  --brand-soft:  color-mix(in srgb, var(--brand) 14%, var(--surface));
+  --brand-line:  color-mix(in srgb, var(--brand) 40%, var(--border));
+
+  --ok:          #74C495;
+  --ok-soft:     color-mix(in srgb, var(--ok) 14%, var(--surface));
+  --warn:        #E3B04B;
+  --warn-soft:   color-mix(in srgb, var(--warn) 16%, var(--surface));
+  --danger:      #F07D6E;
+  --danger-soft: color-mix(in srgb, var(--danger) 14%, var(--surface));
+
+  --cart-bg:     #EEE9E2;
+  --cart-fg:     #121110;
+  --backdrop:    rgb(0 0 0 / 0.65);
+
+  --shadow-float: 0 6px 20px rgb(0 0 0 / 0.35);
+  --shadow-toast: 0 4px 14px rgb(0 0 0 / 0.40);
+
+  --phone-radius: 18px;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --label-tt: none;
+  --label-ls: 0;
+}
+
+/* ===== Cocina KDS: oscuro mate de alto contraste (siempre) ===== */
+.kds {
+  color-scheme: dark;
+  --bg:        #0C0C0C;
+  --surface:   #181818;
+  --surface-2: #262626;
+  --fg:        #F4F4F4;
+  --muted:     #A6A6A6;
+  --border:    #2E2E2E;
+
+  --k-orange:  #E2A06B;
+  --k-green:   #6CC291;
+  --k-amber:   #E6B04E;
+  --k-red:     #F07E70;
+  --k-ink:     #141210;
+
+  --radius: 10px;
+  --radius-sm: 8px;
+}
+
+/* Alias de compatibilidad para utilidades existentes (sin hex sueltos) */
+:root {
+  --surface-0: var(--bg);
+  --surface-1: var(--surface);
+  --surface-3: var(--surface-2);
+  --surface-sunken: var(--surface-2);
+  --text-primary: var(--fg);
+  --text-secondary: var(--muted);
+  --text-tertiary: var(--muted);
+  --text-muted: var(--muted);
+  --accent: var(--brand);
+  --accent-strong: var(--brand);
+  --accent-soft: var(--brand-soft);
+  --accent-line: var(--brand-line);
+  --line-subtle: var(--border);
+  --line-default: var(--border);
+  --line-strong: var(--border);
+  --success: var(--ok);
+  --success-soft: var(--ok-soft);
+  --warning: var(--warn);
+  --warning-soft: var(--warn-soft);
+  --stage-bg: var(--surface-2);
+}

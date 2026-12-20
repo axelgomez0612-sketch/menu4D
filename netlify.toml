@@ -1,0 +1,93 @@
+# =============================================================================
+#  MENU3D · Configuración de despliegue en Netlify
+# =============================================================================
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Las variables VITE_* se incrustan A PROPÓSITO en el bundle del cliente
+  # (la anon key es pública y está protegida por RLS). Evita falsos positivos
+  # del escáner de secretos de Netlify. NUNCA añadas aquí la service_role key.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY,VITE_PUBLIC_SITE_URL"
+
+# -----------------------------------------------------------------------------
+# Enrutamiento SPA: toda ruta desconocida la resuelve el router del cliente.
+# Los archivos estáticos existentes (assets, favicon) se sirven antes que esta
+# regla porque Netlify aplica "shadowing" por defecto (force = false).
+# -----------------------------------------------------------------------------
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# -----------------------------------------------------------------------------
+# Cabeceras de seguridad globales
+# -----------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Anti-clickjacking (redundante con frame-ancestors para navegadores antiguos)
+    X-Frame-Options = "DENY"
+    # Impide que el navegador "adivine" tipos MIME
+    X-Content-Type-Options = "nosniff"
+    # HTTPS obligatorio durante 2 años, incluidos subdominios
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # xr-spatial-tracking y camera: necesarios para WebXR (AR en Android/Chrome)
+    Permissions-Policy = "xr-spatial-tracking=(self), camera=(self), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+
+    # ---------------------------------------------------------------------------
+    # Content-Security-Policy compatible con Supabase + <model-viewer> + WebAR
+    #
+    #  connect-src  → API REST/Auth/Storage de Supabase (https) y Realtime (wss).
+    #                 <model-viewer> descarga los .glb con fetch → requiere el
+    #                 dominio de Storage. gstatic.com aloja los decodificadores
+    #                 Draco/Meshopt/KTX2 que usa model-viewer para modelos comprimidos.
+    #  script-src   → 'wasm-unsafe-eval' permite compilar los decodificadores WASM
+    #                 SIN habilitar eval() de JavaScript.
+    #  worker-src   → los decodificadores se ejecutan en Web Workers creados desde blob:.
+    #  img-src      → texturas de los modelos (blob:/data:) e imágenes WebP de Storage.
+    #  style-src    → 'unsafe-inline' requerido por el Shadow DOM de model-viewer
+    #                 en Safari antiguo (sin adoptedStyleSheets). Riesgo bajo: los
+    #                 scripts siguen bloqueados.
+    #
+    #  ⚠ ENDURECIMIENTO RECOMENDADO: sustituye "*.supabase.co" por el dominio
+    #    exacto de tu proyecto (ej. https://abcdxyz.supabase.co) para impedir la
+    #    exfiltración de datos hacia otros proyectos de Supabase.
+    # ---------------------------------------------------------------------------
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; font-src 'self' data:; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://www.gstatic.com; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; upgrade-insecure-requests"
+
+# -----------------------------------------------------------------------------
+# Caché: los assets de Vite llevan hash en el nombre → inmutables por 1 año.
+# index.html conserva el comportamiento por defecto de Netlify (revalidación),
+# de modo que cada despliegue llega al instante a todos los comensales.
+# -----------------------------------------------------------------------------
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/models/*.glb"
+  [headers.values]
+    Content-Type = "model/gltf-binary"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/models/*.usdz"
+  [headers.values]
+    Content-Type = "model/vnd.usdz+zip"
+    Cache-Control = "public, max-age=31536000, immutable"

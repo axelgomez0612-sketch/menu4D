@@ -1,0 +1,1045 @@
+/* =============================================================================
+   admin.css — Login, Panel 5 (Admin Restaurante) y Panel 6 (SuperAdmin)
+   Usa exclusivamente variables de tokens.css (cero colores hex sueltos).
+   ============================================================================= */
+
+@layer views {
+  /* ---------------------------------------------------------------------------
+     1. PANTALLA DE LOGIN ATRIO
+     ------------------------------------------------------------------------- */
+  .auth-screen {
+    min-height: 100dvh;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    padding: var(--space-6) var(--gutter);
+  }
+
+  .auth-card {
+    width: min(100%, 420px);
+    padding: var(--space-8);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .auth-card__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-32);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--display-ls);
+    color: var(--fg);
+  }
+
+  .auth-card__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  /* ---------------------------------------------------------------------------
+     2. SHELL ADMIN RESTAURANTE (Sidebar 232px + Workspace)
+     ------------------------------------------------------------------------- */
+  .ad-layout {
+    min-height: calc(100dvh - var(--topbar-h));
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--bg);
+  }
+
+  @media (min-width: 900px) {
+    .ad-layout {
+      grid-template-columns: var(--admin-sidebar-w) 1fr;
+    }
+  }
+
+  .ad-sidebar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-5) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 900px) {
+    .ad-sidebar {
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: var(--topbar-h);
+      height: calc(100dvh - var(--topbar-h));
+    }
+  }
+
+  .ad-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .ad-sidebar__name {
+    font-size: var(--fs-15);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+    line-height: 1.2;
+  }
+
+  .ad-sidebar__sub {
+    font-size: var(--fs-12);
+    color: var(--muted);
+  }
+
+  .ad-sidebar__section-label {
+    font-size: var(--fs-11);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 0 var(--space-2);
+    margin-bottom: 4px;
+  }
+
+  .ad-sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  @media (max-width: 899px) {
+    .ad-sidebar__nav {
+      flex-direction: row;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: var(--space-1);
+    }
+    .ad-sidebar__nav::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .ad-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    height: 36px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+
+  .ad-nav-btn__left {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .ad-nav-btn:hover {
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+
+  .ad-nav-btn[aria-current="page"] {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: var(--fw-semibold);
+  }
+
+  .ad-nav-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    color: var(--brand-fg);
+    font-size: var(--fs-11);
+    font-weight: var(--fw-bold);
+    display: inline-grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ad-main {
+    max-width: var(--content-max);
+    width: 100%;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .ad-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .ad-head__title {
+    font-size: var(--fs-24);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+
+  .ad-head__sub {
+    font-size: var(--fs-13);
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* Control segmentado (Hoy · 7 dias · 30 dias) */
+  .seg-group {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    gap: 2px;
+  }
+
+  .seg-btn {
+    height: 30px;
+    padding: 0 var(--space-3);
+    border-radius: calc(var(--radius-sm) - 2px);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-medium);
+    color: var(--muted);
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .seg-btn.is-active {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--fg);
+    font-weight: var(--fw-semibold);
+  }
+
+  /* ---------------------------------------------------------------------------
+     3. RESUMEN (4 KPIs + Ventas por hora CSS + Origen + Top platillos)
+     ------------------------------------------------------------------------- */
+  .kpi-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 960px) {
+    .kpi-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .kpi-grid-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kpi-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 640px) {
+    .kpi-grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ad-analytics-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+
+  @media (max-width: 960px) {
+    .ad-analytics-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bar-chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .bar-chart {
+    height: 196px;
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: var(--space-2);
+    align-items: end;
+    padding-top: var(--space-4);
+  }
+
+  .bar-chart__col {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .bar-chart__bar {
+    width: 100%;
+    min-height: 8px;
+    border-radius: 4px 4px 0 0;
+    background: var(--surface-2);
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .bar-chart__bar.is-peak {
+    background: var(--brand);
+  }
+
+  .bar-chart__label {
+    font-size: var(--fs-12);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .origin-big {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .origin-big__pct {
+    font-size: var(--fs-32);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .origin-track {
+    width: 100%;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+
+  .origin-track__fill {
+    height: 100%;
+    background: var(--brand);
+    border-radius: var(--radius-pill);
+  }
+
+  .origin-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-12);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .origin-metrics {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-2);
+  }
+
+  .origin-metrics__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-13);
+    color: var(--muted);
+  }
+
+  .origin-metrics__row strong {
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tablas limpias (Top platillos, Menú, SuperAdmin) */
+  .tbl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .tbl-toolbar {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .search-input-wrap .ic {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search-input-wrap .field__input {
+    padding-left: 36px;
+  }
+
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .tbl th {
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .tbl td {
+    padding: var(--space-3) var(--space-4);
+    min-height: 56px;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-14);
+    color: var(--fg);
+    vertical-align: middle;
+  }
+
+  .tbl tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  .tbl tbody tr:hover {
+    background: var(--surface-2);
+  }
+
+  .tbl__num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .tbl--responsive thead {
+      display: none;
+    }
+    .tbl--responsive,
+    .tbl--responsive tbody,
+    .tbl--responsive tr,
+    .tbl--responsive td {
+      display: block;
+      width: 100%;
+    }
+    .tbl--responsive tr {
+      padding: var(--space-4);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .tbl--responsive td {
+      padding: 0;
+      border-top: 0;
+    }
+    .tbl--responsive .tbl__num {
+      text-align: left;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     4. MENÚ Y 3D/AR (EDITOR DE PLATILLOS + ESCÁNER 360)
+     ------------------------------------------------------------------------- */
+  .admin-product-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .product-editor-card {
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 720px) {
+    .product-editor-card {
+      grid-template-columns: 88px 1fr;
+    }
+  }
+
+  .product-editor-card__thumb {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .product-editor-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-editor-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .product-editor-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ---------------------------------------------------------------------------
+     5. MESAS Y QRs
+     ------------------------------------------------------------------------- */
+  .qr-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .qr-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .qr-card {
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  .qr-card__img {
+    width: 112px;
+    height: 112px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .qr-card__actions {
+    display: flex;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .qr-card__actions .btn {
+    flex: 1;
+  }
+
+  /* ---------------------------------------------------------------------------
+     6. DASHBOARD DE RESERVAS (3 KPIs + tarjetas horizontales con hora al final)
+     ------------------------------------------------------------------------- */
+  .res-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .res-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .res-card--arrived {
+    background: var(--surface-2);
+  }
+
+  .res-card__left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 200px;
+    flex: 1;
+  }
+
+  .res-card__name {
+    font-size: var(--fs-15);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+  }
+
+  .res-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    font-size: var(--fs-13);
+    color: var(--muted);
+  }
+
+  .res-card__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .res-card__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .res-card__time {
+    font-size: var(--fs-20);
+    font-weight: var(--fw-bold);
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------------------------------------------------------------------------
+     7. PERSONALIZACIÓN (2 columnas + swatches + AA + 3 temas + preview en vivo)
+     ------------------------------------------------------------------------- */
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .brand-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .upload-dropzone {
+    padding: var(--space-5);
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease);
+  }
+
+  .upload-dropzone:hover {
+    border-color: var(--brand);
+  }
+
+  .swatch-grid {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .swatch-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--border);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .swatch-btn.is-active {
+    border-color: var(--fg);
+    transform: scale(1.08);
+  }
+
+  .theme-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  @media (max-width: 560px) {
+    .theme-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .theme-card-btn {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+    font-size: var(--fs-13);
+    font-weight: var(--fw-semibold);
+    color: var(--fg);
+  }
+
+  .theme-card-btn.is-active {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .brand-preview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .aa-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+  }
+
+  .aa-status--pass {
+    color: var(--ok);
+  }
+
+  .aa-status--warn {
+    color: var(--warn);
+  }
+
+  /* ---------------------------------------------------------------------------
+     8. PANEL SUPERADMIN + DRAWER LATERAL DERECHO (420px) + MODALES ADMIN
+     ------------------------------------------------------------------------- */
+  .sa-page {
+    max-width: var(--content-max);
+    width: 100%;
+    margin-inline: auto;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: var(--backdrop);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .drawer-panel {
+    width: min(100%, 420px);
+    height: 100dvh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    overflow-y: auto;
+  }
+
+  .admin-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: var(--backdrop);
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    overflow-y: auto;
+  }
+
+  .admin-modal {
+    width: min(100%, 480px);
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .admin-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .admin-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .admin-modal__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .password-field {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .password-field .field__input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* ---------------------------------------------------------------------------
+     9. ESCÁNER 360 EN VIVO (SIN HEX SUELTOS)
+     ------------------------------------------------------------------------- */
+  .camera-stage {
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .camera-stage__viewport {
+    position: relative;
+    width: min(100%, 420px);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--camera-bg);
+    border: 1px solid var(--border);
+  }
+
+  .camera-stage__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .camera-stage__guide-ring {
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    border: 2px dashed var(--camera-ring);
+    box-shadow: 0 0 0 999px var(--camera-mask);
+    pointer-events: none;
+  }
+
+  .camera-stage__guide-ring.is-scanning {
+    border-color: var(--camera-scan);
+  }
+
+  .scanner-360-svg {
+    position: absolute;
+    inset: 6%;
+    width: 88%;
+    height: 88%;
+    pointer-events: none;
+    transform: rotate(-90deg);
+  }
+
+  .scanner-360-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    font-size: var(--fs-11);
+    font-weight: var(--fw-semibold);
+  }
+
+  .scanner-360-badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  .scanner-360-badge.is-recording {
+    background: var(--brand);
+    color: var(--brand-fg);
+    border-color: var(--brand);
+  }
+
+  .scanner-360-badge.is-recording .scanner-360-badge__dot {
+    background: var(--camera-scan);
+  }
+
+  .scanner-360-Readout {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    white-space: nowrap;
+  }
+
+  .camera-stage__instruction {
+    font-size: var(--fs-13);
+    font-weight: var(--fw-semibold);
+    color: var(--fg);
+    text-align: center;
+    max-width: 520px;
+  }
+
+  .angle-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .angle-slot {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-height: 145px;
+  }
+
+  .angle-slot.is-captured {
+    border-style: solid;
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .angle-slot__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .angle-slot__img {
+    width: 100%;
+    height: 98px;
+    object-fit: cover;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .angle-slot__placeholder {
+    height: 98px;
+    border-radius: var(--radius-xs);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    padding: var(--space-2);
+    text-align: center;
+  }
+
+  .camera-preview-3d {
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .dropzone-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .model-dropzone {
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .model-dropzone.is-verified {
+    border-style: solid;
+    border-color: var(--ok);
+    background: var(--ok-soft);
+  }
+}

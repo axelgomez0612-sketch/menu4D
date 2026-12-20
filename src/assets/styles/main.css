@@ -1,0 +1,15 @@
+/* =============================================================================
+   MENU3D · PUNTO DE ENTRADA DE ESTILOS
+   El orden de @layer define la prioridad de la cascada de forma explícita:
+   reset < base < components < views < utilities
+   (las utilidades siempre ganan sin necesidad de !important).
+   ============================================================================= */
+
+@layer reset, base, components, views, utilities;
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./menu.css";
+@import "./admin.css";
+@import "./operations.css";
